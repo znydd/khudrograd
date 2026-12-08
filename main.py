@@ -5,6 +5,7 @@ import random
 from core import Tensor
 from nn import MLP, BCELoss
 from optim import SGD
+from viz import draw_graph
 
 
 def load_iris_csv(path, train_ratio=0.8):
@@ -47,6 +48,8 @@ if __name__ == "__main__":
     (train_xs, train_ys), (val_xs, val_ys) = load_iris_csv("data/iris_binary.csv")
 
     model = MLP(4, [6, 3, 1], activation="tanh", out_activation="sigmoid")
+    draw_graph(model, train_xs[0], "graph_before.html")
+
     loss_fn = BCELoss()
     optimizer = SGD(model.parameters(), lr=0.2)
 
@@ -81,3 +84,6 @@ if __name__ == "__main__":
         pred = 1 if prob >= 0.5 else 0
         true = int(val_ys[i])
         print(f"  Sample {i + 1}: prob={prob:.4f} | pred={pred} | true={true}")
+
+    draw_graph(loaded_model, val_xs[0], "graph_after.html")
+    print("\nSaved graph_before.html and graph_after.html")
