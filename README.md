@@ -37,3 +37,7 @@ To run the full Iris binary classifier demo (train, validate, save/reload weight
 uv run main.py          # full training + graph_before.html & graph_after.html
 uv run main.py --graph  # export graph_before.html only (skip training)
 ```
+
+<p align="center">
+  <img src="assets/graph_preview.png" alt="khudrograd computation graph" width="100%" />
+</p>
